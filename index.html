@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PV = nRT: the ideal gas law</title>
+<meta name="claude:search" content="A college-level lesson on the ideal gas law, PV = nRT, covering values of R, units, kinetic theory and van der Waals. Adjust sliders to move a piston and see particles and pressure change, answer practice questions with instant feedback, and post comments in a shared discussion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;700&family=STIX+Two+Math&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#000;--ink:#fff;--mute:#bbb;--line:#444;--blue:#78b4f2;--hot:#f09a5c;--ok:#62c795;--bad:#f28b82;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(color-mix(in srgb,var(--line) 35%,transparent) 1px,transparent 1px) 0 0/100% 24px;color:var(--ink);font:18px/1.6 "STIX Two Text",Georgia,serif}
+main{max-width:46rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(3.5rem,15vw,7rem);line-height:1;margin:0}
+h2{margin:3rem 0 .75rem;font-size:1.6rem}
+.sim,.c{background:var(--card);border:1px solid var(--line);padding:1rem;margin:.8rem 0}.sim{border:2px solid var(--ink)}.q{background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin:1rem 0}.qn{margin:0;color:var(--blue);font-size:.9rem}.qt{margin:.3rem 0 1rem;font-size:1.15rem}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:.35rem .6rem;text-align:left;white-space:nowrap}.scroll{overflow-x:auto}math{font-family:"STIX Two Math",math}.eq{font-size:1.35rem;text-align:center;overflow-x:auto}progress{width:100%;accent-color:var(--ok)}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
+label{display:block;margin-bottom:.6rem}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.tube{height:220px;border:3px solid var(--ink);border-top:0;position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}#eq{font-variant-numeric:tabular-nums;color:var(--mute)}
+.pist{position:absolute;left:0;right:0;height:14px;background:var(--ink)}
+.p{font-size:2rem;font-weight:700;color:var(--hot)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem}dt{font-weight:700}dd{margin:0}
+button,input[type=number],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.45rem .8rem}
+button{cursor:pointer}button:hover{border-color:var(--blue)}button:disabled{cursor:default;opacity:.7}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}.opts button{text-align:left;padding:.7rem 1rem}.opts input{min-width:0}.opts button.right{border:2px solid var(--ok);opacity:1}.opts button.wrong{border:2px solid var(--bad);opacity:1}
+.fb{margin:1rem 0 0;border-left:3px solid;padding-left:.8rem}.fb:empty{display:none}.ok{color:var(--ok)}.bad{color:var(--bad)}
+textarea{width:100%;min-height:5rem}
+.c p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1 data-m>PV=nRT</h1>
+<p>The ideal gas law links a gas’s pressure, volume, amount and temperature. It assumes the particles take up no space, don’t attract each other and collide elastically.</p>
+<div class="sim">
+<div>
+<label>Volume: <b id="vv"></b> L<input id="V" type="range" min="5" max="50" value="22.4" step="0.1"></label>
+<label>Temperature: <b id="tv"></b> K<input id="T" type="range" min="100" max="600" value="273" step="1"></label>
+<label>Amount: <b id="nv"></b> mol<input id="n" type="range" min="0.1" max="3" value="1" step="0.1"></label>
+<div>Pressure</div><div class="p" id="P"></div><div id="eq"></div>
+</div>
+<div class="tube" aria-hidden="true"><canvas id="gas"></canvas><div class="pist" id="pist"></div></div>
+</div>
+<dl>
+<dt>P</dt><dd>pressure, in atmospheres (atm)</dd>
+<dt>V</dt><dd>volume, in liters (L)</dd>
+<dt>n</dt><dd>amount of gas, in moles (mol)</dd>
+<dt>R</dt><dd>gas constant, whose number depends on your units</dd>
+<dt>T</dt><dd>temperature in kelvin (K = °C + 273.15)</dd>
+</dl>
+
+<h2>The values of R</h2>
+<p>R is one physical constant, 8.314462618 J·mol⁻¹·K⁻¹, written in different units. Pick the form that matches your P and V.</p>
+<div class="scroll"><table><tr><th>R</th><th>Units</th><th>Use when</th></tr>
+<tr><td>8.314</td><td>J·mol⁻¹·K⁻¹ = Pa·m³·mol⁻¹·K⁻¹ = kPa·L·mol⁻¹·K⁻¹</td><td>SI, energy, molecular speeds</td></tr>
+<tr><td>0.08206</td><td>L·atm·mol⁻¹·K⁻¹</td><td>pressure in atm</td></tr>
+<tr><td>0.08314</td><td>L·bar·mol⁻¹·K⁻¹</td><td>pressure in bar</td></tr>
+<tr><td>62.36</td><td>L·torr·mol⁻¹·K⁻¹</td><td>torr or mmHg</td></tr>
+<tr><td>1.987</td><td>cal·mol⁻¹·K⁻¹</td><td>thermochemistry in calories</td></tr>
+<tr><td>10.73</td><td>psi·ft³·lb-mol⁻¹·°R⁻¹</td><td>US engineering</td></tr></table></div>
+
+<h2>Units and conversions</h2>
+<ul><li>Pressure: 1 atm = 101,325 Pa = 101.325 kPa = 1.01325 bar = 760 torr = 14.696 psi. Use absolute pressure, so add atmospheric pressure to a gauge reading.</li>
+<li>Volume: 1 m³ = 1000 L, and 1 L = 1000 cm³.</li>
+<li>Temperature: K = °C + 273.15, and °R = 1.8 × K.</li>
+<li>Amount: <span data-m>n={m}{M}={N}{N_A}</span>, where m is mass and M is molar mass, with N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>.</li>
+<li>Molar volume: 22.41 L·mol⁻¹ at 273.15 K and 1 atm, or 22.71 L·mol⁻¹ at IUPAC STP (273.15 K, 100 kPa).</li></ul>
+
+<h2>Where the law comes from</h2>
+<p>Boyle found <span data-m>V∝{1}{P}</span> (fixed n, T), Charles found V ∝ T (fixed n, P), and Avogadro proposed V ∝ n (fixed T, P). Together they give <span data-m>V∝{nT}{P}</span>, and R is the proportionality constant. For a fixed amount of gas:</p>
+<p class="eq" data-m>{P_1 V_1}{T_1}={P_2 V_2}{T_2}</p>
+
+<h2>Density and mixtures</h2>
+<p>Substituting <span data-m>n={m}{M}</span> gives density and molar mass:</p>
+<p class="eq" data-m>ρ={PM}{RT}</p>
+<p>In an ideal mixture each gas acts independently (Dalton’s law), where x<sub>i</sub> is the mole fraction:</p>
+<p class="eq" data-m>P_i =x_i P</p>
+
+<h2>Kinetic molecular theory</h2>
+<p>Pressure comes from molecules hitting the walls. Averaging the momentum they transfer in three dimensions gives the first equation below, where m is the mass of one molecule. Comparing it with PV = Nk<sub>B</sub>T (<span data-m>k_B ={R}{N_A}</span>) gives the other two.</p>
+<p class="eq" data-m>PV={1}{3}Nm⟨v^2⟩</p>
+<p class="eq" data-m>⟨KE⟩={3}{2}k_B T</p>
+<p class="eq" data-m>v_rms =√{3RT}{M}</p>
+<p>For v<sub>rms</sub> in m·s⁻¹, use R = 8.314 and M in kg·mol⁻¹.</p>
+
+<h2>Real gases</h2>
+<p>The compressibility factor <span data-m>Z={PV}{nRT}</span> equals 1 for an ideal gas. The van der Waals equation corrects for attractions (a) and molecular size (b):</p>
+<p class="eq" data-m>(P+{an^2}{V^2})(V−nb)=nRT</p>
+<p>For CO<sub>2</sub>, a = 3.64 L²·atm·mol⁻² and b = 0.04267 L·mol⁻¹.</p>
+
+<h2>Practice questions</h2>
+<p>Choose the R that matches your units. Number answers within 2% count as correct.</p>
+<p><b id="score"></b><progress id="bar" value="0" aria-label="Questions answered"></progress></p>
+<div id="quiz"></div>
+
+<h2>Discussion</h2>
+<p><small>Comments are visible to everyone who can open this page, with your name where available.</small></p>
+<textarea id="text" maxlength="1000" aria-label="Your comment" placeholder="Ask a question or explain how you solved one"></textarea>
+<button id="post" disabled>Post comment</button>
+<p id="status" role="status">Loading comments…</p>
+<div id="list"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tok=s=>s.replace(/([A-Za-z])_(\w+)|([A-Za-z])\^(\d)|\d+(?:[.,]\d+)*|[A-Za-zρ]|[=×−+∝()⟨⟩]/g,(x,a,sub,b,sup)=>a?`<msub><mi>${a}</mi><mtext>${sub}</mtext></msub>`:b?`<msup><mi>${b}</mi><mn>${sup}</mn></msup>`:/^\d/.test(x)?`<mn>${x}</mn>`:/[A-Za-zρ]/.test(x)?`<mi>${x}</mi>`:`<mo>${x}</mo>`);
+function m(s,block){
+  const p=s.split(/(√?)\{([^}]*)\}\{([^}]*)\}/);
+  let o=tok(p[0]);
+  for(let i=1;i<p.length;i+=4){const f=`<mfrac><mrow>${tok(p[i+1])}</mrow><mrow>${tok(p[i+2])}</mrow></mfrac>`;o+=(p[i]?`<msqrt>${f}</msqrt>`:f)+tok(p[i+3])}
+  return `<math${block?' display="block"':''}><mrow>${o}</mrow></math>`;
+}
+document.querySelectorAll('[data-m]').forEach(e=>e.innerHTML=m(e.textContent,e.tagName==='P'));
+function sim(){
+  const V=+$('V').value,T=+$('T').value,n=+$('n').value;
+  $('vv').textContent=V.toFixed(1);$('tv').textContent=T;$('nv').textContent=n.toFixed(1);
+  $('P').textContent=(n*0.08206*T/V).toFixed(2)+' atm';
+  $('eq').innerHTML=m(`P={${n.toFixed(1)}×0.08206×${T}}{${V.toFixed(1)}}`);
+  $('pist').style.bottom=V/50*90+'%';
+  if(still)draw(0);
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dots=Array.from({length:90},()=>{const a=Math.random()*6.283;return{x:Math.random(),y:Math.random(),dx:Math.cos(a),dy:Math.sin(a)}});
+function draw(step){
+  const c=$('gas'),w=c.width=c.clientWidth,H=c.height=c.clientHeight,g=c.getContext('2d');
+  const h=H*$('V').value/50*.9,s=step*Math.sqrt($('T').value)/12;
+  g.fillStyle=getComputedStyle(c).getPropertyValue('--blue');
+  dots.slice(0,Math.round($('n').value*30)).forEach(d=>{
+    d.x+=d.dx*s/w;d.y+=d.dy*s/h;
+    if(d.x<0||d.x>1){d.dx*=-1;d.x=Math.min(1,Math.max(0,d.x))}
+    if(d.y<0||d.y>1){d.dy*=-1;d.y=Math.min(1,Math.max(0,d.y))}
+    g.beginPath();g.arc(4+d.x*(w-8),H-4-d.y*Math.max(0,h-8),3.5,0,7);g.fill();
+  });
+}
+['V','T','n'].forEach(i=>$(i).oninput=sim);sim();
+if(!still)(function loop(){draw(1);requestAnimationFrame(loop)})();
+
+const Q=[
+{q:'At constant n and V, the kelvin temperature doubles. What happens to the pressure?',o:['It halves','It doubles','It stays the same','It quadruples'],a:1,w:'$P={nRT}{V}$, so P is directly proportional to T.'},
+{q:'A gas at 1.0 atm is compressed from 4.0 L to 1.0 L at constant temperature. What is the new pressure?',o:['0.25 atm','2.0 atm','4.0 atm','5.0 atm'],a:2,w:'PV stays constant: 1.0 × 4.0 = P × 1.0.'},
+{q:'2.00 mol of gas is in a 10.0 L tank at 300 K. What is the pressure in atm?',n:4.92,w:'$P={nRT}{V}={(2.00)(0.08206)(300)}{10.0}=4.92$ atm.'},
+{q:'What volume, in liters, does 1.00 mol occupy at 273.15 K and 1.00 atm?',n:22.41,w:'$V={nRT}{P}=22.4$ L.'},
+{q:'How many moles are in 5.00 L of gas at 25 °C and 1.00 atm?',n:0.204,w:'T = 298.15 K, so $n={PV}{RT}={5.00}{0.08206×298.15}=0.204$ mol.'},
+{q:'When does a real gas usually stray furthest from ideal behavior?',o:['High T, low P','Low T, high P','High T, large V','Low P, any T'],a:1,w:'Crowded, slow particles feel attractions, and their own size matters.'},
+{q:'P is in kPa and V is in L. Which value of R fits?',o:['0.08206','8.314','62.36','1.987'],a:1,w:'1 kPa·L = 1 J, so R = 8.314.'},
+{q:'What is the density of CO₂ (44.01 g·mol⁻¹) at 1.00 atm and 298 K, in g·L⁻¹?',n:1.80,w:'$ρ={PM}{RT}={44.01}{0.08206×298}=1.80$ g·L⁻¹.'},
+{q:'A gas has a density of 1.25 g·L⁻¹ at 273.15 K and 1.00 atm. What is its molar mass in g·mol⁻¹?',n:28.0,w:'$M={ρRT}{P}=1.25×22.41=28.0$ g·mol⁻¹.'},
+{q:'A mixture of 2.0 mol He and 3.0 mol N₂ has a total pressure of 10 atm. What is the partial pressure of He in atm?',n:4,w:'The mole fraction is ${2.0}{5.0}=0.40$, so P = 4.0 atm.'},
+{q:'What is the rms speed of N₂ (28.02 g·mol⁻¹) at 300 K, in m·s⁻¹?',n:517,w:'$v_rms =√{3×8.314×300}{0.02802}=517$ m·s⁻¹.'},
+{q:'Use van der Waals to find the pressure, in atm, of 1.00 mol CO₂ in 1.00 L at 300 K.',n:22.1,w:'$P={nRT}{V−nb}−{an^2}{V^2}=25.72−3.64=22.1$ atm. The ideal law predicts 24.6 atm.'}];
+let done=0,right=0;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+function tally(){$('score').textContent=`Score: ${right} of ${done} answered (${Q.length} total).`;$('bar').max=Q.length;$('bar').value=done}
+Q.forEach((q,i)=>{
+  const box=el('div',null,'q'),opts=el('div',null,'opts'),fb=el('p',null,'fb');
+  fb.setAttribute('role','status');
+  box.append(el('p',`Question ${i+1} of ${Q.length}`,'qn'),el('p',q.q,'qt'),opts,fb);
+  const finish=ok=>{
+    opts.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+    done++;if(ok)right++;tally();
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML=(ok?'Correct. ':'Not quite. ')+q.w.replace(/\$([^$]+)\$/g,(x,f)=>m(f));
+  };
+  if(q.o)q.o.forEach((t,j)=>{const b=el('button',t);b.onclick=()=>{b.classList.add(j===q.a?'right':'wrong');opts.children[q.a].classList.add('right');finish(j===q.a)};opts.append(b)});
+  else{
+    const inp=el('input'),b=el('button','Check answer');
+    inp.type='number';inp.step='any';inp.setAttribute('aria-label','Your answer');
+    b.onclick=()=>{if(inp.value===''){fb.textContent='Enter a number first.';return}finish(Math.abs(inp.value-q.n)<=q.n*0.02)};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!b.disabled)b.click()};
+    opts.append(inp,b);
+  }
+  $('quiz').append(box);
+});
+tally();
+
+(async()=>{
+  const off='Comments aren’t available in this view. Sign in to claude.ai and open the published page.';
+  const timer=setTimeout(()=>$('status').textContent=off,10000);
+  const db=await window.claude?.use('db'),user=await window.claude?.use('user');
+  clearTimeout(timer);
+  if(!db||!user){$('status').textContent=off;return}
+  const me=await user.id(),editor=await user.canEdit();
+  let version=0;
+  db.collection('comments').onSnapshot(async snap=>{
+    const v=++version;
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
+    const people=await user.profiles(rows.map(r=>r.by));
+    if(v!==version)return;
+    $('status').textContent=rows.length?'':'No comments yet. Start the discussion.';
+    $('list').replaceChildren(...rows.map(r=>{
+      const c=el('div',null,'c');
+      c.append(el('b',people[r.by]?.name||'Someone'),' ',el('small',new Date(r.at).toLocaleString()),el('p',String(r.text)));
+      if(r.by===me||editor){
+        const d=el('button','Delete');
+        d.onclick=async()=>{
+          if(d.textContent==='Delete'){d.textContent='Confirm delete';return}
+          try{await db.doc('comments/'+r.id).delete()}catch{$('status').textContent='Couldn’t delete that comment. Try again.'}
+        };
+        c.append(d);
+      }
+      return c;
+    }));
+  },()=>$('status').textContent='Couldn’t load comments. Reload to try again.');
+  $('post').disabled=false;
+  $('post').onclick=async()=>{
+    const text=$('text').value.trim();
+    if(!text)return;
+    $('post').disabled=true;
+    try{
+      await db.doc('comments/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)).set({text,by:me,at:Date.now()});
+      $('text').value='';
+    }catch{$('status').textContent='Couldn’t post. You may only have view access to this page.'}
+    $('post').disabled=false;
+  };
+})();
+</script>
+</body>
+</html>
