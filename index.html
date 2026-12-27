@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PV = nRT: the ideal gas law</title>
 <meta name="claude:search" content="A college-level lesson on the ideal gas law, PV = nRT, covering values of R, units, kinetic theory and van der Waals. Adjust sliders to move a piston and see particles and pressure change, answer practice questions with instant feedback, and post comments in a shared discussion.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;700&family=STIX+Two+Math&family=Manrope:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#000;--card:#000;--ink:#fff;--mute:#bbb;--line:#444;--blue:#78b4f2;--hot:#f09a5c;--ok:#62c795;--bad:#f28b82;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -31,13 +31,60 @@ button{cursor:pointer}button:hover{border-color:var(--blue)}button:disabled{curs
 textarea{width:100%;min-height:5rem}
 .c p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
 small{color:var(--mute)}
+:root{color-scheme:light;--bg:#f3f6fa;--card:#fff;--ink:#172033;--mute:#55627a;--line:#dbe3ee;--blue:#2456d6;--hot:#c4501c;--ok:#137a4b;--bad:#bb2f36;--navy:#0f2557}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font:17px/1.65 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.8rem max(1rem,calc(50% - 27rem))}
+nav b{color:var(--navy);font-weight:800}nav div{display:flex;flex-wrap:wrap;gap:1.2rem}nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.95rem}nav a:hover{color:var(--blue)}
+header{background:linear-gradient(120deg,#0f2557,#2456d6 65%,#0e8c92);color:#fff;text-align:center;padding:4rem 1rem}
+header h1{font-size:clamp(3rem,11vw,5.5rem)}header p{max-width:36rem;margin:1rem auto 1.8rem;font-size:1.15rem}
+header a{display:inline-block;margin:.3rem;padding:.7rem 1.4rem;border-radius:8px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:600}header a.main{background:#fff;color:var(--navy)}
+main{max-width:56rem;padding:1.5rem 1rem 3rem}
+section,.sim{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0f255712;padding:1.75rem;margin:1.5rem 0}.sim{border:1px solid var(--line);scroll-margin-top:6rem}
+h2{margin:0 0 1rem;color:var(--navy);font-weight:800;scroll-margin-top:7rem}
+th{background:#eaf0fb;color:var(--navy)}
+.q{background:#f8faff}.c{border-radius:12px}
+button,input[type=number],textarea{background:#fff;border-radius:8px}
+#post{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.tube{border-color:var(--navy)}.pist{background:var(--navy)}
+footer{background:var(--navy);color:#dbe6ff;text-align:center;padding:2rem 1rem;font-size:.95rem}
+body{background:#e9eefb}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 25%,#7fb4ff 0,transparent 32%),radial-gradient(circle at 92% 40%,#c6a4ff 0,transparent 34%),radial-gradient(circle at 20% 85%,#6fe0d2 0,transparent 32%),radial-gradient(circle at 80% 95%,#ffc29c 0,transparent 30%)}
+header{background:radial-gradient(circle at 18% 20%,#3f7cf0 0,transparent 45%),radial-gradient(circle at 85% 75%,#12a0a0 0,transparent 45%),radial-gradient(circle at 70% 0,#7257d6 0,transparent 40%),#0f2557;padding:5rem 1rem}
+nav{background:#ffffffb3;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+section,.sim,.q,.c{background:radial-gradient(circle at 0 0,#ffffffd9,transparent 45%),#ffffff73;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid #ffffffd9;border-radius:24px;box-shadow:inset 0 2px 1px #fff,inset 0 -2px 3px #ffffffb3,inset 0 0 24px #ffffff66,0 2px 4px #0f25571f,0 24px 48px -12px #0f255747}
+section,.sim{padding:2rem;margin:2.5rem 0}
+.q,.c{border-radius:18px;transition:transform .2s,box-shadow .2s}
+.q:hover{transform:translateY(-3px)}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:1.25rem}
+h2::after{content:"";display:block;width:3.5rem;height:5px;border-radius:3px;background:var(--blue);margin-top:.6rem}
+.sim .p{font-size:3.2rem;font-weight:800;line-height:1.2}
+.qt{font-weight:600;font-size:1.2rem;color:var(--navy)}.qn{font-weight:600;font-size:.85rem}
+.eq{background:#ffffff8c;border-radius:14px;padding:.9rem;box-shadow:inset 0 1px 0 #fff,0 6px 16px -8px #0f255759}
+button{box-shadow:inset 0 1px 0 #fff,0 3px 8px -2px #0f255740}
+@media(prefers-reduced-motion:reduce){.q,.c{transition:none}html{scroll-behavior:auto}}
+@media(max-width:30rem){section,.sim{padding:1.25rem}}
+:root{--bg:#eef2f8;--hot:#2456d6;--blue:#2456d6}
+body{background:var(--bg)}
+body::after{background:radial-gradient(circle at 10% 30%,#2456d624 0,transparent 35%),radial-gradient(circle at 90% 75%,#0f25571f 0,transparent 35%)}
+header{background:radial-gradient(ellipse at 50% 0,#1d3d80 0,transparent 70%),#0f2557}
+section,.sim,.q,.c{background:#ffffffb8;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 1px 3px #0f25571f,0 16px 32px -16px #0f255740}
+.eq{box-shadow:inset 0 0 0 1px #dbe3ee}
+:root{--bg:#eef6f2;--ink:#10251d;--mute:#4b635a;--line:#d5e6de;--blue:#047857;--hot:#047857;--navy:#064e3b}
+body::after{background:radial-gradient(circle at 10% 30%,#05966924 0,transparent 35%),radial-gradient(circle at 90% 75%,#064e3b1f 0,transparent 35%)}
+header{background:radial-gradient(ellipse at 50% 0,#047857 0,transparent 70%),#064e3b}
+th{background:#e3f3ec}footer{color:#d1fae5}
+.eq{box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
-<main>
-<h1 data-m>PV=nRT</h1>
+<nav aria-label="Main"><b>The Ideal Gas Law</b><div><a href="#simulator">Simulator</a><a href="#constants">Lessons</a><a href="#practice">Practice</a><a href="#discussion">Discussion</a></div></nav>
+<header><h1 data-m>PV=nRT</h1>
 <p>The ideal gas law links a gas’s pressure, volume, amount and temperature. It assumes the particles take up no space, don’t attract each other and collide elastically.</p>
-<div class="sim">
+<a class="main" href="#simulator">Try the simulator</a><a href="#practice">Practice questions</a></header>
+<main>
+<div class="sim" id="simulator">
 <div>
 <label>Volume: <b id="vv"></b> L<input id="V" type="range" min="5" max="50" value="22.4" step="0.1"></label>
 <label>Temperature: <b id="tv"></b> K<input id="T" type="range" min="100" max="600" value="273" step="1"></label>
@@ -54,7 +101,7 @@ small{color:var(--mute)}
 <dt>T</dt><dd>temperature in kelvin (K = °C + 273.15)</dd>
 </dl>
 
-<h2>The values of R</h2>
+<h2 id="constants">The values of R</h2>
 <p>R is one physical constant, 8.314462618 J·mol⁻¹·K⁻¹, written in different units. Pick the form that matches your P and V.</p>
 <div class="scroll"><table><tr><th>R</th><th>Units</th><th>Use when</th></tr>
 <tr><td>8.314</td><td>J·mol⁻¹·K⁻¹ = Pa·m³·mol⁻¹·K⁻¹ = kPa·L·mol⁻¹·K⁻¹</td><td>SI, energy, molecular speeds</td></tr>
@@ -93,18 +140,19 @@ small{color:var(--mute)}
 <p class="eq" data-m>(P+{an^2}{V^2})(V−nb)=nRT</p>
 <p>For CO<sub>2</sub>, a = 3.64 L²·atm·mol⁻² and b = 0.04267 L·mol⁻¹.</p>
 
-<h2>Practice questions</h2>
+<h2 id="practice">Practice questions</h2>
 <p>Choose the R that matches your units. Number answers within 2% count as correct.</p>
 <p><b id="score"></b><progress id="bar" value="0" aria-label="Questions answered"></progress></p>
 <div id="quiz"></div>
 
-<h2>Discussion</h2>
+<h2 id="discussion">Discussion</h2>
 <p><small>Comments are visible to everyone who can open this page, with your name where available.</small></p>
 <textarea id="text" maxlength="1000" aria-label="Your comment" placeholder="Ask a question or explain how you solved one"></textarea>
 <button id="post" disabled>Post comment</button>
 <p id="status" role="status">Loading comments…</p>
 <div id="list"></div>
 </main>
+<footer>The Ideal Gas Law · College-level lessons and practice</footer>
 <script>
 const $=id=>document.getElementById(id);
 const tok=s=>s.replace(/([A-Za-z])_(\w+)|([A-Za-z])\^(\d)|\d+(?:[.,]\d+)*|[A-Za-zρ]|[=×−+∝()⟨⟩]/g,(x,a,sub,b,sup)=>a?`<msub><mi>${a}</mi><mtext>${sub}</mtext></msub>`:b?`<msup><mi>${b}</mi><mn>${sup}</mn></msup>`:/^\d/.test(x)?`<mn>${x}</mn>`:/[A-Za-zρ]/.test(x)?`<mi>${x}</mi>`:`<mo>${x}</mo>`);
@@ -115,6 +163,7 @@ function m(s,block){
   return `<math${block?' display="block"':''}><mrow>${o}</mrow></math>`;
 }
 document.querySelectorAll('[data-m]').forEach(e=>e.innerHTML=m(e.textContent,e.tagName==='P'));
+document.querySelectorAll('main>h2').forEach(h=>{const s=document.createElement('section');h.before(s);let x;while((x=h.nextSibling)&&x.nodeName!=='H2')s.append(x);s.prepend(h)});
 function sim(){
   const V=+$('V').value,T=+$('T').value,n=+$('n').value;
   $('vv').textContent=V.toFixed(1);$('tv').textContent=T;$('nv').textContent=n.toFixed(1);
